@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: mcp-server
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn server:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: AUTHSEC_ISSUER
+        sync: false
+      - key: AUTHSEC_AUTHORIZATION_SERVER
+        sync: false
+      - key: AUTHSEC_JWKS_URL
+        sync: false
+      - key: AUTHSEC_INTROSPECTION_URL
+        sync: false
+      - key: AUTHSEC_RESOURCE_SERVER_ID
+        sync: false
+      - key: AUTHSEC_INTROSPECTION_CLIENT_ID
+        sync: false
+      - key: AUTHSEC_INTROSPECTION_CLIENT_SECRET
+        sync: false
+      - key: AUTHSEC_RESOURCE_URI
+        sync: false
+      - key: AUTHSEC_RESOURCE_NAME
+        sync: false
+      - key: AUTHSEC_POLICY_MODE
+        sync: false
+      - key: AUTHSEC_PUBLISH_MANIFEST
+        sync: false
